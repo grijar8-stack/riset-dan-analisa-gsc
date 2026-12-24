@@ -1,0 +1,1 @@
+# riset-dan-analisa-gsc
