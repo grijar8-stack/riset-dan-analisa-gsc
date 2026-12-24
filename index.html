@@ -35,9 +35,20 @@ main .card{border-radius:14px;box-shadow:0 2px 8px rgba(18,53,91,.05);padding:20
 main .card h2{font-size:18px}
 @media(max-width:700px){table.rt{min-width:0!important;font-size:14px}.rt tr:first-child{display:none}.rt,.rt tbody,.rt tr,.rt td{display:block;width:100%;box-sizing:border-box}.rt tr{border:1px solid #dde3ea;border-radius:12px;padding:10px 12px;margin-bottom:12px;background:#fff}.rt td{border:0;padding:5px 0;line-height:1.5;word-break:break-word}.rt td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;color:#7a8696;text-transform:uppercase;letter-spacing:.04em;margin-bottom:1px}.rt td.ttl{font-size:15px;font-weight:700;color:#12355b}.rt td.dtk{display:none}.rt td button.s{margin-top:4px;padding:9px 14px}.card{overflow-x:visible}main .card{padding:14px}.hero{padding:16px}.hero .hv{font-size:15px}.kpi b{font-size:30px}}
 @media(max-width:700px){html,body{overflow-x:hidden;max-width:100%}main .card{overflow-x:auto;-webkit-overflow-scrolling:touch}main .card table:not(.rt){font-size:12px}main .card table:not(.rt) th,main .card table:not(.rt) td{padding:6px 7px}main ul{padding-left:18px}main li{margin-bottom:8px;line-height:1.5;overflow-wrap:break-word}main ol{padding-left:20px}main li a{overflow-wrap:anywhere}}
+nav{position:sticky;top:0;z-index:9}
+.intro{margin:4px 2px 14px}.intro h2{font-size:22px;color:#12355b;margin:0 0 2px}.intro p{margin:0;color:#5b6675;font-size:14px}
+details.warn{margin-bottom:14px}details.warn summary,details.card summary,.scene details summary{cursor:pointer;font-weight:700}
+details.card summary{font-size:16px;color:#12355b;line-height:1.5}
+.scene{border-left:4px solid #e8590c;background:#f8fafc;border-radius:0 10px 10px 0;padding:12px 14px;margin-top:12px}
+.scene .sh{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:700;color:#12355b}
+.scene .dl{font-size:16px;margin:6px 0}.scene .mt{font-size:13px;color:#4a5565;margin-top:3px}.scene .mt b{color:#7a8696;font-weight:700}
+.scene details{margin-top:6px;font-size:12px;color:#4a5565}
+.hooks{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}.hooks .card{margin:0}
+.hooks .hk{font-size:16px;font-weight:700;color:#12355b;margin:8px 0;line-height:1.45}.hooks p{margin:0;font-size:13px;color:#4a5565}
+main li{margin-bottom:8px;line-height:1.6}
 @media print{header,nav,button,.noprint{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
 </style></head><body>
-<header><h1>Riset dan Analisa GSC Admin</h1><small>Riset konten TikTok properti Indonesia • data tersimpan di browser Anda</small></header>
+<header><h1>Riset dan Analisa GSC Admin</h1><small>Riset konten properti TikTok, YouTube, Instagram • data tersimpan di browser Anda</small></header>
 <nav id="nav"></nav><main id="main"></main>
 <script>
 const K='radar_v1';
@@ -151,7 +162,7 @@ return kreator()+`<div class="warn"><b>Batas data:</b> angka = LIKE (bukan views
 <table class="rt"><tr><th>Segmen</th><th>Video</th><th>Likes</th><th>Link</th><th>Kemungkinan penyebab (hipotesis)</th></tr>${L.map(r=>`<tr><td data-l="Segmen"><span class="tag">${r[0]}</span></td><td data-l="Video" class="ttl">${r[5]&&r[5]==LU?`<span class="tag" style="background:#e8590c;color:#fff">BARU ${fd(r[5]).slice(0,5)}</span> `:''}${esc(r[1])}</td><td data-l="Likes">${r[2]?r[2].toLocaleString('id'):'?'}</td><td data-l="Link">${r[3]?`<a href="${r[3]}" target="_blank" rel="noopener noreferrer">buka</a> <button class="s" onclick="cpL(this,'${r[3]}')">Salin link</button>`:'-'}</td><td data-l="Kemungkinan penyebab (hipotesis)">${esc(r[4])}</td></tr>`).join('')}</table></div>
 <div class="card"><h2>Pola lintas segmen</h2><ol><li>Satu alasan menonton yang tajam (fitur unik, kejutan harga, lokasi ikonik). Caption generik gagal di semua segmen.</li><li>Aspirasi dan identitas ("rumah pertama saya", "slow living") mengalahkan spesifikasi.</li><li>Harga sebagai kejutan, bukan pengumuman (anchoring, cicilan per hari/bulan).</li><li>Kejujuran dan kondisi nyata menambah kepercayaan.</li><li>Ajakan jual langsung konsisten ada di like terendah, termasuk 4 konten proyek Anda (13-37 likes).</li></ol></div>`}
 function hook(){return `<div class="warn">Isi [kurung siku] dengan data asli. Jangan klaim yang tidak bisa dibuktikan (mis. "bebas banjir"). Ini hipotesis dari pola riset: uji <b>satu hook per minggu</b>, catat hasilnya di tab Konten Saya, bandingkan di Rekap.</div>
-<div class="card"><h2>Skrip hook siap pakai</h2><table class="rt"><tr><th>Segmen</th><th>Angle</th><th>Psikologi</th><th>Hook</th><th>Isi &amp; catatan</th></tr>${H.map(r=>`<tr><td data-l="Segmen"><b>${r[0]}</b></td><td data-l="Angle">${r[1]}</td><td data-l="Psikologi"><span class="tag">${r[2]}</span></td><td data-l="Hook" class="ttl">${esc(r[3])}</td><td data-l="Isi &amp; catatan">${esc(r[4])}</td></tr>`).join('')}</table></div>`}
+<div class="hooks">${H.map(r=>`<div class="card"><span class="tag">${r[0]}</span> <span class="tag">${r[1]}</span><div class="hk">${esc(r[3])}</div><p>${esc(r[4])}</p><p style="margin-top:8px"><span class="tag">${r[2]}</span></p></div>`).join('')}</div>`}
 const tabs={dash:'Dashboard',temuan:'Temuan Lapangan',hook:'Skrip Hook',aiflow:'Skrip Video AI (Flow)',saran:'Saran',sumber:'Sumber Riset'};
 function nav(){document.getElementById('nav').innerHTML=Object.entries(tabs).map(([k,t])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';render()">${t}</button>`).join('')}
 function form(mine){return `<div class="card"><h2>${mine?'Tambah konten saya':'Tambah video ramai (pesaing/riset)'}</h2><div class="grid">
@@ -269,17 +280,16 @@ const AI=[
 let aiF='Semua';const CP=[];function cpy(i,b){navigator.clipboard.writeText(CP[i]).then(()=>{b.textContent='Tersalin';setTimeout(()=>b.textContent='Salin',1200)})}
 const noNum=d=>d.replace(/Rp\[[^\]]*\]/g,'harga ini');
 const FLN=', do not speak any price or currency amount, no on-screen text or captions, say "this price" with a short natural pause and a gesture toward the screen where the price would be';
-function aiflow(){return `<div class="warn"><b>Aturan pakai (penting):</b><ul style="margin:6px 0 0 16px">
+function aiflow(){return `<details class="warn"><summary>Aturan pakai (penting) — ketuk untuk membaca</summary><ul style="margin:6px 0 0 16px">
 <li>Beri label "dibuat dengan AI" di TikTok. Wajib untuk konten AI realistis.</li>
 <li>Rumah, interior, dan lokasi harus dari <b>foto asli</b> (image-to-video). Jangan biarkan AI mengarang rumah yang berbeda dari produk, itu menyesatkan pembeli.</li>
 <li>Presenter AI berperan sebagai pemandu/edukator. Jangan buat "testimoni penghuni" palsu dengan presenter AI.</li>
 <li>Angka (harga, cicilan, jarak, syarat) harus terverifikasi. Jangan klaim "bebas banjir" tanpa bukti.</li>
 <li>Buat gambar presenter sekali, pakai sebagai referensi di semua scene agar wajahnya konsisten. Uji kualitas suara/lip-sync bahasa Indonesia; jika kurang, pakai voice over terpisah.</li>
 <li><b>Flow bermasalah dengan nominal uang (harga rumah, cicilan, penghasilan).</b> Kolom "Dialog untuk Flow" mengganti semua "Rp[...]" dengan "harga ini", dan prompt melarang Flow mengucapkan harga atau menulis teks. Nominal asli ditambahkan di editor (CapCut/Canva) lewat kolom Teks layar, atau voice over terpisah. Luas tanah, luas bangunan, jumlah kamar, dan menit tempuh tetap boleh diucapkan Flow.</li>
-<li>Satu klip Flow umumnya pendek (sekitar 8 dtk), jadi satu scene = satu klip. Total video 38-46 dtk. Sesuaikan fitur Flow versi Anda.</li></ul></div>`+
+<li>Satu klip Flow umumnya pendek (sekitar 8 dtk), jadi satu scene = satu klip. Total video 38-46 dtk. Sesuaikan fitur Flow versi Anda.</li></ul></details>`+
 `<div class="card" style="margin-bottom:10px">${['Semua','Hard sell','Cerita/Edukasi'].map(f=>`<button class="${aiF==f?'p':'s'}" onclick="aiF='${f}';render()">${f}</button>`).join(' ')} <small style="color:#888">tombol Salin: menyalin dialog untuk Flow + prompt per scene</small></div>`+
-(CP.length=0,[...AI].filter(a=>aiF=='Semua'||(aiF=='Hard sell')==/HARD SELL/.test(a.j)).sort((x,y)=>parseInt(y.j)-parseInt(x.j)).map(a=>`<div class="card"><h2>${esc(a.j)} <span class="tag">${a.seg}</span>${a.tgl?` <span class="tag" style="background:#fde68a">update ${esc(a.tgl)}</span>`:''}</h2><p style="font-size:12px">Psikologi: ${esc(a.psi)}<br>Dasar riset: ${esc(a.dasar)}</p>
-<table class="rt"><tr><th>Scene</th><th>Dtk</th><th>Visual &amp; aksi presenter</th><th>Dialog (naskah asli)</th><th>Dialog untuk Flow (tanpa nominal uang)</th><th>Teks layar (tambah di editor)</th><th>Prompt Flow (Inggris)</th><th></th></tr>${a.sc.map(r=>(CP.push(noNum(r[3])+'\n\n'+r[5]+FLN),`<tr><td data-l="Scene" class="ttl"><b>${esc(r[0])}</b> · ${r[1]} dtk</td><td data-l="Dtk" class="dtk">${r[1]}</td><td data-l="Visual &amp; aksi presenter">${esc(r[2])}</td><td data-l="Dialog (naskah asli)">${esc(r[3])}</td><td data-l="Dialog untuk Flow (tanpa nominal)">${esc(noNum(r[3]))}</td><td data-l="Teks layar (tambah di editor)">${esc(r[4])}</td><td data-l="Prompt Flow (Inggris)" style="font-size:12px">${esc(r[5]+FLN)}</td><td><button class="s" onclick="cpy(${CP.length-1},this)">Salin</button></td></tr>`)).join('')}</table></div>`).join(''))}
+(CP.length=0,[...AI].filter(a=>aiF=='Semua'||(aiF=='Hard sell')==/HARD SELL/.test(a.j)).sort((x,y)=>parseInt(y.j)-parseInt(x.j)).map((a,i)=>`<details class="card"${i?'':' open'}><summary>${esc(a.j)} <span class="tag">${a.seg}</span>${a.tgl?` <span class="tag" style="background:#fde68a">update ${esc(a.tgl)}</span>`:''}</summary>${a.sc.map(r=>(CP.push(noNum(r[3])+'\n\n'+r[5]+FLN),`<div class="scene"><div class="sh"><span>${esc(r[0])} · ${r[1]} dtk</span><button class="s" onclick="cpy(${CP.length-1},this)">Salin</button></div><div class="dl">“${esc(r[3])}”</div><div class="mt"><b>Visual:</b> ${esc(r[2])}</div><div class="mt"><b>Teks layar:</b> ${esc(r[4])}</div><details><summary>Dialog &amp; prompt untuk Flow</summary><p><b>Dialog Flow:</b> ${esc(noNum(r[3]))}</p><p><b>Prompt:</b> ${esc(r[5]+FLN)}</p></details></div>`)).join('')}<details style="margin-top:10px;font-size:12px"><summary>Psikologi &amp; dasar riset</summary><p>${esc(a.psi)}<br>${esc(a.dasar)}</p></details></details>`).join(''))}
 function saran(){const mk=D.v.filter(v=>!v.mine),me=D.v.filter(v=>v.mine);
 if(mk.length<10)return aksi()+`<div class="warn">Data pasar baru ${mk.length} video. Kumpulkan minimal 10-20 video ramai (beda akun) sebelum saran dianggap bisa dipercaya.</div>`+(mk.length?'':'');
 const out=[];const top=[...mk].sort((a,b)=>er(b)-er(a)).slice(0,Math.max(3,Math.ceil(mk.length/4))),rest=mk.filter(v=>!top.includes(v));
@@ -378,10 +388,11 @@ h+=`<div class="card"><h2>Evaluasi: kenapa YouTube kuat, IG & FB lemah?</h2><tab
 h+=`<details class="card"><summary style="cursor:pointer;font-weight:700">Penyebab per postingan (${wl.join(', ')}) · ${rec.length} post, terendah dulu</summary><div class="warn" style="margin-top:10px"><b>Batas data:</b> diagnosis = aturan sederhana terhadap median akun yang sama, petunjuk bukan bukti. Data Repliz belum termasuk.</div><table style="margin-top:8px"><tr><th>Tgl</th><th>Platform / akun</th><th>Post</th><th>Views</th><th>Like/Kom/Share</th><th>Diagnosis</th></tr>${rec.map(v=>`<tr><td>${v.date}</td><td>${pb(v.plat)}<br><small>${esc(v.akun)}</small></td><td><a href="${esc(v.link)}" target="_blank" rel="noopener noreferrer">buka</a> ${esc((v.judul||'').slice(0,70))}</td><td>${L(v.views)}</td><td>${v.likes}/${v.comments}/${v.shares}</td><td>${diagSx(v,A).map(d=>'• '+d).join('<br>')||'-'}</td></tr>`).join('')}</table></details>
 <p style="font-size:12px;color:#667">Sumber: Google Sheet Kalender Konten (FB, YouTube, Instagram) · snapshot per ${esc(SEED_AT)} · tanpa data Repliz. Minta Claude "update data dashboard" untuk memperbarui.</p>`;
 return h}
+const INTRO={dash:'Ringkasan hasil posting minggu ini dan video yang layak diiklankan.',temuan:'Konten properti yang ramai, seberapa sering kreatornya posting, dan kemungkinan sebabnya.',hook:'Kalimat pembuka 3 detik pertama. Pilih satu, uji seminggu.',aiflow:'Buka satu judul, lalu salin per scene ke Flow.',saran:'Apa yang perlu dihentikan dan dimulai.',sumber:'Link bukti di balik setiap temuan.'};
 function render(){nav();const m=document.getElementById('main');
-m.innerHTML=tab=='dash'?dash():tab=='temuan'?temuan():tab=='hook'?hook():tab=='aiflow'?aiflow():tab=='riset'?form(false)+`<div class="card"><h2>Video ramai yang dicatat</h2>${tbl(D.v.filter(v=>!v.mine))}</div>`:
+m.innerHTML=(INTRO[tab]?`<div class="intro"><h2>${tabs[tab]}</h2><p>${INTRO[tab]}</p></div>`:'')+(tab=='dash'?dash():tab=='temuan'?temuan():tab=='hook'?hook():tab=='aiflow'?aiflow():tab=='riset'?form(false)+`<div class="card"><h2>Video ramai yang dicatat</h2>${tbl(D.v.filter(v=>!v.mine))}</div>`:
 tab=='saya'?form(true)+`<div class="card"><h2>Konten saya</h2>${tbl(D.v.filter(v=>v.mine))}</div>`:
-tab=='rekap'?rekap():tab=='saran'?saran():tab=='sumber'?sumber():data()}
+tab=='rekap'?rekap():tab=='saran'?saran():tab=='sumber'?sumber():data())}
 render();
 
 </script></body></html>
